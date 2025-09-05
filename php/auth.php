@@ -4,14 +4,22 @@ include("config.php");
 
 // Connexion
 if (isset($_POST['action']) && $_POST['action'] === 'login') {
-    $email = mysqli_real_escape_string($con, $_POST['email']);
-    $password = mysqli_real_escape_string($con, $_POST['password']);
-    $result = mysqli_query($con, "SELECT * FROM usersAll WHERE email='$email'");
+    $email = isset($_POST['email']) ? mysqli_real_escape_string($con, $_POST['email']) : '';
+    $password = isset($_POST['password']) ? mysqli_real_escape_string($con, $_POST['password']) : '';
+    if (empty($email) || empty($password)) {
+        echo json_encode(['success' => false, 'message' => 'Veuillez remplir tous les champs']);
+        exit;
+    }
+    $result = mysqli_query($con, "SELECT * FROM usersAlls WHERE email='$email'");
+    if (!$result) {
+        echo json_encode(['success' => false, 'message' => 'Erreur de connexion à la base de données']);
+        exit;
+    }
     if ($row = mysqli_fetch_assoc($result)) {
-        if ($password === $row['password']) {
-            $_SESSION['user_id'] = $row['id'];
-            $_SESSION['user_name'] = $row['name'];
-            echo json_encode(['success' => true, 'name' => $row['name']]);
+        if ($password === $row['Password']) {
+            $_SESSION['user_id'] = $row['Id'];
+            $_SESSION['user_name'] = $row['Name'];
+            echo json_encode(['success' => true, 'Name' => $row['Name']]);
             exit;
         }
     }
@@ -24,12 +32,12 @@ if (isset($_POST['action']) && $_POST['action'] === 'register') {
     $name = mysqli_real_escape_string($con, $_POST['name']);
     $email = mysqli_real_escape_string($con, $_POST['email']);
     $password = mysqli_real_escape_string($con, $_POST['password']);
-    $check = mysqli_query($con, "SELECT id FROM usersAll WHERE email='$email'");
+    $check = mysqli_query($con, "SELECT id FROM usersAlls WHERE email='$email'");
     if (mysqli_num_rows($check) > 0) {
         echo json_encode(['success' => false, 'message' => 'Email déjà utilisé']);
         exit;
     }
-    $insert = mysqli_query($con, "INSERT INTO usersAll (name, email, password) VALUES ('$name', '$email', '$password')");
+    $insert = mysqli_query($con, "INSERT INTO usersAlls (name, email, password) VALUES ('$name', '$email', '$password')");
     if ($insert) {
         echo json_encode(['success' => true]);
     } else {
@@ -53,7 +61,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'login_admin') {
         echo json_encode(['success' => false, 'message' => 'Veuillez remplir tous les champs']);
         exit;
     }
-    $result = mysqli_query($con, "SELECT * FROM admins WHERE email='$email' LIMIT 1");
+    $result = mysqli_query($con, "SELECT * FROM admine WHERE email='$email' LIMIT 1");
     if ($row = mysqli_fetch_assoc($result)) {
         if (isset($row['password']) && $password === $row['password']) {
             $_SESSION['admin_id'] = $row['id'];

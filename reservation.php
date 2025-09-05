@@ -24,7 +24,7 @@
     $guests = isset($_POST['nb_invites']) ? mysqli_real_escape_string($con, $_POST['nb_invites']) : '';
     $email = isset($_POST['email']) ? mysqli_real_escape_string($con, $_POST['email']) : '';
     // Ajout des champs checkin, checkout, guests dans la table chambres
-    mysqli_query($con, "INSERT INTO chambres (nom_suite, prix, nom_utilisateur, date_reservation, date_arrivee, date_depart, nb_invites, email) VALUES ('$suite', '$prix', '$user', '$date', '$checkin', '$checkout', '$guests','$email')");
+    mysqli_query($con, "INSERT INTO chambre (nom_suite, prix, nom_utilisateur, date_reservation, date_arrivee, date_depart, nb_invites, email) VALUES ('$suite', '$prix', '$user', '$date', '$checkin', '$checkout', '$guests','$email')");
     echo '<script>window.location.href="reservation.php?success=1";</script>';
     exit;
   }

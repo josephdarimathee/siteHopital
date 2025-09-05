@@ -128,11 +128,11 @@
 
           //verification de Email unique
 
-          $verifie_base = mysqli_query($con, "SELECT Email from information where Email='$email' ");
+          $verifie_base = mysqli_query($con, "SELECT Email from informations where Email='$email' ");
 
           if (mysqli_num_rows($verifie_base) != 0) {
           } else {
-            mysqli_query($con, "INSERT into information(Arriver,Depart,Inviter,Chambre,Nom,Email) value ('$arriver','$depart','$inviter','$chambre','$nom','$email')") or die("erreure d'aucurance");
+            mysqli_query($con, "INSERT into informations(Arriver,Depart,Inviter,Chambre,Nom,Email) value ('$arriver','$depart','$inviter','$chambre','$nom','$email')") or die("erreure d'aucurance");
           }
         } else {
         }

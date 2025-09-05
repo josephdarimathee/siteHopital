@@ -137,11 +137,11 @@ session_start();
 
             //verification de email unique
 
-            $verfie_base = mysqli_query($con, "SELECT Email from commentaires where Email='$emails'");
+            $verfie_base = mysqli_query($con, "SELECT Email from commentairer where Email='$emails'");
 
             if (mysqli_num_rows($verfie_base) != 0) {
             } else {
-              mysqli_query($con, "INSERT into commentaires(Nom,Email,Message_text) value ('$noms','$emails','$messages')") or die("erreur docurence");
+              mysqli_query($con, "INSERT into commentairer(Nom,Email,Message_text) value ('$noms','$emails','$messages')") or die("erreur docurence");
             }
           } else {
           }

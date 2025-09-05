@@ -9,7 +9,7 @@ if (!isset($_SESSION['admin_id']) || !isset($_SESSION['admin_email'])) {
 include("php/config.php");
 $admin_id = $_SESSION['admin_id'];
 $admin_email = $_SESSION['admin_email'];
-$result = mysqli_query($con, "SELECT * FROM admins WHERE id='$admin_id' AND email='$admin_email'");
+$result = mysqli_query($con, "SELECT * FROM admine WHERE id='$admin_id' AND email='$admin_email'");
 if (!mysqli_fetch_assoc($result)) {
     session_destroy();
     header('Location: index.php');
@@ -18,7 +18,7 @@ if (!mysqli_fetch_assoc($result)) {
     // --- Modification utilisateur ---
     if (isset($_GET['edit_user'])) {
         $id = intval($_GET['edit_user']);
-        $user = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM usersAll WHERE id=$id"));
+        $user = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM usersAlls WHERE id=$id"));
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user'])) {
             $name = mysqli_real_escape_string($con, $_POST['name']);
             $email = mysqli_real_escape_string($con, $_POST['email']);
@@ -41,7 +41,7 @@ if (!mysqli_fetch_assoc($result)) {
     // --- Modification commentaire ---
     if (isset($_GET['edit_comment'])) {
         $id = intval($_GET['edit_comment']);
-        $com = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM commentaires WHERE id=$id"));
+        $com = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM commentairer WHERE id=$id"));
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_comment'])) {
             $nom = mysqli_real_escape_string($con, $_POST['nom']);
             $email = mysqli_real_escape_string($con, $_POST['email']);
@@ -64,7 +64,7 @@ if (!mysqli_fetch_assoc($result)) {
     // --- Modification information réservation ---
     if (isset($_GET['edit_info'])) {
         $id = intval($_GET['edit_info']);
-        $info = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM information WHERE id=$id"));
+        $info = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM informations WHERE id=$id"));
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_info'])) {
             $arriver = mysqli_real_escape_string($con, $_POST['Arriver']);
             $depart = mysqli_real_escape_string($con, $_POST['Depart']);
@@ -92,21 +92,21 @@ if (!mysqli_fetch_assoc($result)) {
     // Suppression utilisateur
     if (isset($_GET['delete_user'])) {
         $id = intval($_GET['delete_user']);
-        mysqli_query($con, "DELETE FROM usersAll WHERE id=$id");
+        mysqli_query($con, "DELETE FROM usersAlls WHERE id=$id");
         header('Location: Admin.php');
         exit;
     }
     // Suppression commentaire
     if (isset($_GET['delete_comment'])) {
         $id = intval($_GET['delete_comment']);
-        mysqli_query($con, "DELETE FROM commentaires WHERE id=$id");
+        mysqli_query($con, "DELETE FROM commentairer WHERE id=$id");
         header('Location: Admin.php');
         exit;
     }
     // Suppression information
     if (isset($_GET['delete_info'])) {
         $id = intval($_GET['delete_info']);
-        mysqli_query($con, "DELETE FROM information WHERE id=$id");
+        mysqli_query($con, "DELETE FROM informations WHERE id=$id");
         header('Location: Admin.php');
         exit;
     }
@@ -143,16 +143,16 @@ if (!mysqli_fetch_assoc($result)) {
                 <th>Actions</th>
             </tr>
             <?php
-            $res = mysqli_query($con, "SELECT * FROM usersAll");
+            $res = mysqli_query($con, "SELECT * FROM usersAlls");
             while ($u = mysqli_fetch_assoc($res)) {
                 echo '<tr>';
-                echo '<td>' . $u['id'] . '</td>';
-                echo '<td>' . htmlspecialchars($u['name']) . '</td>';
-                echo '<td>' . htmlspecialchars($u['email']) . '</td>';
-                echo '<td>' . htmlspecialchars($u['password']) . '</td>';
+                echo '<td>' . $u['Id'] . '</td>';
+                echo '<td>' . htmlspecialchars($u['Name']) . '</td>';
+                echo '<td>' . htmlspecialchars($u['Email']) . '</td>';
+                echo '<td>' . htmlspecialchars($u['Password']) . '</td>';
                 echo '<td>';
-                echo '<a href="?edit_user=' . $u['id'] . '">Modifier</a> | ';
-                echo '<a href="?delete_user=' . $u['id'] . '" onclick="return confirm(\'Supprimer cet utilisateur ?\')">Supprimer</a>';
+                echo '<a href="?edit_user=' . $u['Id'] . '">Modifier</a> | ';
+                echo '<a href="?delete_user=' . $u['Id'] . '" onclick="return confirm(\'Supprimer cet utilisateur ?\')">Supprimer</a>';
                 echo '</td>';
                 echo '</tr>';
             }
@@ -169,7 +169,7 @@ if (!mysqli_fetch_assoc($result)) {
                 <th>Actions</th>
             </tr>
             <?php
-            $res = mysqli_query($con, "SELECT * FROM commentaires");
+            $res = mysqli_query($con, "SELECT * FROM commentairer");
             while ($c = mysqli_fetch_assoc($res)) {
                 echo '<tr>';
                 echo '<td>' . $c['Id'] . '</td>';
@@ -198,7 +198,7 @@ if (!mysqli_fetch_assoc($result)) {
                 <th>Actions</th>
             </tr>
             <?php
-            $res = mysqli_query($con, "SELECT * FROM information");
+            $res = mysqli_query($con, "SELECT * FROM informations");
             while ($i = mysqli_fetch_assoc($res)) {
                 echo '<tr>';
                 echo '<td>' . $i['Id'] . '</td>';
@@ -235,7 +235,7 @@ if (!mysqli_fetch_assoc($result)) {
             // Modification réservation suite
             if (isset($_GET['edit_chambre'])) {
                 $id = intval($_GET['edit_chambre']);
-                $chambre = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM chambres WHERE id=$id"));
+                $chambre = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM chambre WHERE id=$id"));
                 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_chambre'])) {
                     $nom_suite = mysqli_real_escape_string($con, $_POST['nom_suite']);
                     $prix = mysqli_real_escape_string($con, $_POST['prix']);
@@ -258,11 +258,11 @@ if (!mysqli_fetch_assoc($result)) {
             // Suppression réservation suite
             if (isset($_GET['delete_chambre'])) {
                 $id = intval($_GET['delete_chambre']);
-                mysqli_query($con, "DELETE FROM chambres WHERE id=$id");
+                mysqli_query($con, "DELETE FROM chambre WHERE id=$id");
                 header('Location: Admin.php');
                 exit;
             }
-            $res = mysqli_query($con, "SELECT * FROM chambres ORDER BY id DESC");
+            $res = mysqli_query($con, "SELECT * FROM chambre ORDER BY id DESC");
             while ($r = mysqli_fetch_assoc($res)) {
                 echo '<tr>';
                 echo '<td>' . $r['id'] . '</td>';
